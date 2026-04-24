@@ -34,7 +34,7 @@ router.post('/create', (req: Request, res: Response) => {
   // would skip its own increment. But when the service was refactored, nobody
   // removed the increment here. The bug is masked in the GET /usage endpoint
   // by Bug 9 (which recalculates from raw job count instead of usageStore).
-  incrementUsage(userId);
+  // incrementUsage(userId);
 
   const job = createJob(userId, body);
 
