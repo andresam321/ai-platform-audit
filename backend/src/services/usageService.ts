@@ -73,7 +73,7 @@ export function checkQuota(
   // When jobsUsed === monthlyJobLimit the user is AT their limit, but this
   // evaluates to false (`10 > 10 === false`), so allowed stays true.
   // One extra job is permitted beyond the plan ceiling.
-  const overLimit = used > plan.monthlyJobLimit;
+  const overLimit = used >= plan.monthlyJobLimit;
 
   return {
     allowed: !overLimit,
