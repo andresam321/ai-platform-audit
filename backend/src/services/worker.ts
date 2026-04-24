@@ -59,7 +59,8 @@ async function processOne(job: Job): Promise<void> {
     // Callers and users have no way to distinguish a failed job from a successful one.
     // retryCount is incremented above but there is no retry logic — it just accumulates.
     // TODO: set status = 'failed', store errorMessage, implement exponential backoff
-    job.status = 'completed'; // <-- should be 'failed'
+    job.status = 'failed'; // <-- should be 'failed'
+    job.result =  String((err as Error).message || err)
     job.updatedAt = Date.now();
     console.error(
       `[worker] Job ${job.id} failed silently (marked completed):`,
