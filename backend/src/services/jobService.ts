@@ -17,7 +17,7 @@ export function createJob(userId: string, body: CreateJobRequest): Job {
   // These two will never match, so this block is dead code.
   // Every request with the same idempotency key creates a brand-new job.
   if (idempotencyKey) {
-    const cachedJobId = idempotencyCache.get(idempotencyKey); // raw key — never found
+    const cachedJobId = idempotencyCache.get(`${userId}:${idempotencyKey}`); // raw key — never found
     if (cachedJobId) {
       const existing = jobStore.get(cachedJobId);
       if (existing) return existing; // BUG 12: direct reference returned
